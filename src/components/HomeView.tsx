@@ -132,9 +132,19 @@ export function HomeView({
                 {currentBanner?.title || 'Welcome to BMZ MOBILE'}
               </h1>
 
-              <p className="text-lg sm:text-xl text-zinc-600 leading-relaxed max-w-xl mb-8">
+              <p className="text-lg sm:text-xl text-zinc-600 leading-relaxed max-w-xl mb-4">
                 {currentBanner?.subtitle || 'Your One-Stop Shop for Mobile Accessories'}
               </p>
+
+              <a
+                href="#contact-section"
+                className="inline-flex items-start gap-2 text-sm text-zinc-700 hover:text-blue-600 transition-colors mb-7 max-w-xl"
+              >
+                <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <span className="font-medium leading-snug">
+                  {storeSettings.addressPlaceholder}
+                </span>
+              </a>
 
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -480,7 +490,7 @@ export function HomeView({
                   <MapPin className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-zinc-400 text-xs">Shop Address</p>
-                    <p className="text-zinc-300 leading-relaxed">
+                    <p className="font-semibold text-white leading-relaxed">
                       {storeSettings.addressPlaceholder}
                     </p>
                   </div>

@@ -52,8 +52,11 @@ export function Footer({ storeSettings, onNavigate }: FooterProps) {
                   {storeSettings.whatsappNumber}
                 </a>
               </p>
-              <p className="text-zinc-400 text-xs pt-1 leading-relaxed">
-                {storeSettings.addressPlaceholder}
+              <p className="pt-1 leading-relaxed">
+                <span className="text-zinc-500">Address: </span>
+                <span className="text-zinc-200 font-medium">
+                  {storeSettings.addressPlaceholder}
+                </span>
               </p>
             </div>
           </div>
