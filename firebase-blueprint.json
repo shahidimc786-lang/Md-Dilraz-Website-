@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A mobile accessory product listed in the BMZ MOBILE storefront catalogue.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique product identifier matching the Firestore document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the mobile accessory.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "brand": {
+          "type": "string",
+          "description": "Manufacturer or brand name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "One of the 20 BMZ MOBILE accessory categories.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "Concise 1-2 line summary shown on product cards.",
+          "minLength": 2,
+          "maxLength": 260
+        },
+        "description": {
+          "type": "string",
+          "description": "Full product details and feature description.",
+          "minLength": 2,
+          "maxLength": 3000
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in INR. 0 when priceOnRequest is true."
+        },
+        "discountedPrice": {
+          "type": "number",
+          "description": "Optional discounted price in INR. 0 when no discount applies."
+        },
+        "priceOnRequest": {
+          "type": "boolean",
+          "description": "When true, storefront displays Price on Request instead of numeric price."
+        },
+        "isSamplePrice": {
+          "type": "boolean",
+          "description": "Marks indicative starter sample pricing."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Stock availability flag. False displays Currently Unavailable."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Featured product toggle managed by admins."
+        },
+        "isBestSeller": {
+          "type": "boolean",
+          "description": "Displays product in Best Selling Products section."
+        },
+        "isNewArrival": {
+          "type": "boolean",
+          "description": "Displays product in New Arrivals section."
+        },
+        "isSpecialOffer": {
+          "type": "boolean",
+          "description": "Displays product in Special Offers section."
+        },
+        "images": {
+          "type": "array",
+          "description": "Up to 4 product image URLs or compressed JPEG data URLs."
+        },
+        "colors": {
+          "type": "array",
+          "description": "Available color options (up to 10)."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Available capacity, connector, or model variants (up to 10)."
+        },
+        "specifications": {
+          "type": "object",
+          "description": "Key-value technical specification map."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the admin user who last modified the product.",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "brand",
+        "category",
+        "shortDescription",
+        "description",
+        "price",
+        "discountedPrice",
+        "priceOnRequest",
+        "isSamplePrice",
+        "inStock",
+        "isFeatured",
+        "isBestSeller",
+        "isNewArrival",
+        "isSpecialOffer",
+        "images",
+        "colors",
+        "variants",
+        "specifications",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage hero or promotional banner managed by BMZ MOBILE admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 260
+        },
+        "ctaText": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "targetCategory": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "ctaText",
+        "targetCategory",
+        "imageUrl",
+        "active",
+        "sortOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront contact details and shop address placeholder editable by owners.",
+      "type": "object",
+      "properties": {
+        "shopName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "owners": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "addressPlaceholder": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "businessHours": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "announcementText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "shopName",
+        "owners",
+        "whatsappNumber",
+        "addressPlaceholder",
+        "businessHours",
+        "announcementText",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "AdminEmail": {
+      "title": "AdminEmail",
+      "description": "Allowlisted owner Google account emails authorized for Admin Dashboard access.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "ownerName",
+        "addedBy",
+        "createdAt"
+      ]
+    },
+    "ProductRating": {
+      "title": "ProductRating",
+      "description": "Verified customer star rating and optional review for a BMZ MOBILE product.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Composite ID formatted as {productId}__{userId}.",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating between 1 and 5."
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "userId",
+        "userName",
+        "rating",
+        "comment",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Publicly readable mobile accessory products managed exclusively by verified BMZ MOBILE admins."
+    },
+    "/banners/{bannerId}": {
+      "schema": {
+        "$ref": "#/entities/Banner"
+      },
+      "description": "Publicly readable homepage banners managed exclusively by verified BMZ MOBILE admins."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/StoreSettings"
+      },
+      "description": "Public storefront information and shop address configuration managed exclusively by verified admins."
+    },
+    "/adminEmails/{emailId}": {
+      "schema": {
+        "$ref": "#/entities/AdminEmail"
+      },
+      "description": "Authorized shop owner emails managed by existing admins. Isolated from public reads."
+    },
+    "/productRatings/{ratingId}": {
+      "schema": {
+        "$ref": "#/entities/ProductRating"
+      },
+      "description": "Publicly readable verified user ratings (1-5 stars) locked to one document per user per product."
+    }
+  }
+}

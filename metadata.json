@@ -1,0 +1,6 @@
+{
+  "name": "BMZ MOBILE",
+  "description": "BMZ MOBILE — Your One-Stop Shop for Mobile Accessories in India. Browse chargers, USB-C cables, TWS earbuds, power banks, covers, tempered glass, and chat directly with owners MD DILSHAD & MD DILRAJ on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
